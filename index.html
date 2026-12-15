@@ -83,7 +83,7 @@ button{font:inherit;color:inherit}
 .langs button[aria-pressed="true"]{background:var(--sage);color:var(--carbon)}
 
 /* ---------- Hero band ---------- */
-.band{position:relative;isolation:isolate;padding:clamp(40px,7vw,96px) clamp(20px,5vw,72px) 0;color:var(--band-ink)}
+.band{position:relative;isolation:isolate;padding:clamp(40px,7vw,96px) clamp(20px,5vw,72px) clamp(28px,4vw,56px);color:var(--band-ink)}
 .band::before{content:"";position:absolute;inset:0;background:var(--sage);z-index:-1}
 .hero-photo{display:none}
 h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:var(--t-hero);line-height:.92;text-transform:uppercase;letter-spacing:.01em;color:var(--band-ink)}
@@ -98,12 +98,6 @@ h1 .ln>span{display:block}
 @media (hover:hover){.btn:hover{background:var(--band-ink);color:var(--sage)}.btn.solid:hover{background:#000;color:#fff}}
 .btn:active{transform:scale(.97)}
 .status{margin:12px 0 0;min-height:1.5em;font-size:var(--t-xs);font-weight:600;color:var(--band-ink)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);border-top:1.5px solid rgba(37,59,63,.35)}
-.fact{padding:16px 16px 20px 0;min-width:0}
-.fact+.fact{padding-left:16px;border-left:1.5px solid rgba(37,59,63,.2)}
-.fact small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-.fact b{display:block;font-family:var(--font-display);font-weight:700;font-size:1.375rem;line-height:1.15;margin-top:2px}
-@media (max-width:1100px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){padding-left:0;border-left:0}.fact:nth-child(n+3){border-top:1.5px solid rgba(37,59,63,.2)}}
 
 /* ---------- Sections ---------- */
 .sec{padding:clamp(48px,7vw,88px) clamp(20px,5vw,72px);scroll-margin-top:72px}
@@ -275,9 +269,8 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
   .toc a{display:flex;align-items:center;min-height:44px;padding:0 12px}
   .langs button{padding:10px 14px}
   .side-in{padding:6px 10px 6px 12px}
-  .band{padding:32px 20px 0}
+  .band{padding:32px 20px 24px}
   .sec{padding:56px 20px;scroll-margin-top:64px}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-photo{display:block;position:relative;margin:-32px 0 26px;width:min(42vw,170px);aspect-ratio:1;overflow:hidden;background:#FFFFFF}
   .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:grayscale(1);display:block}
   .hero-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--band-ink)}
@@ -288,8 +281,6 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
   .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .cta .btn{justify-content:center;min-height:48px;padding:12px 14px}
   .cta .btn.solid{grid-column:1/-1}
-  .facts{margin-top:32px}
-  .fact b{font-size:1.1875rem}
   .about p:first-of-type{font-size:1.1875rem}
   h2{margin-bottom:24px}
   .meta{gap:2px 10px}
@@ -318,8 +309,8 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
   h1 .ln>span{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
   h1 .ln:nth-child(1)>span{animation-delay:.35s}
   h1 .ln:nth-child(2)>span{animation-delay:.47s}
-  .band .subtitle,.band .lead,.band .cta,.band .facts{animation:fade .7s ease-out both;animation-delay:.75s}
-  .band .lead{animation-delay:.85s}.band .cta{animation-delay:.95s}.band .facts{animation-delay:1.05s}
+  .band .subtitle,.band .lead,.band .cta{animation:fade .7s ease-out both;animation-delay:.75s}
+  .band .lead{animation-delay:.85s}.band .cta{animation-delay:.95s}
   .side-photo img,.hero-photo img{animation:dev 1.4s ease-out both}
 }
 @media (prefers-reduced-motion:reduce){h2::before,.proj::before,.dot{transition:none}.news-item,.news-post summary::before,.news-body h3 svg{transition:none}}
@@ -368,12 +359,6 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
         <a class="btn solid dl-link" id="dl-hero" href="CV-Octavio-Martin-Hernandez.pdf" download="CV-Octavio-Martin-Hernandez.pdf" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="dl">Descargar CV (PDF)</span></a>
         <a class="btn" href="#contacto" data-i18n="cta">Contactar</a>
         <a class="btn" href="https://www.linkedin.com/in/octavio-martin-hernandez" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.83-2.84-1.83 0-2.11 1.36-2.11 2.75V21h-4V9.75Z"/></svg>LinkedIn</a>
-      </div>
-      <div class="facts">
-        <div class="fact"><small data-i18n="f1l">Curso</small><b data-i18n="f1v">4.º de Doble Grado</b></div>
-        <div class="fact"><small>MotoStudent</small><b>eUSRacing <span class="nowrap">E-Powertrain</span></b></div>
-        <div class="fact"><small data-i18n="f3l">Beca</small><b data-i18n="f3v">Sputnik, VII edición</b></div>
-        <div class="fact"><small data-i18n="f4l">Busco</small><b data-i18n="f4v">Prácticas en robótica</b></div>
       </div>
     </header>
 
@@ -587,7 +572,6 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
     role:"Industrial Electronics and Electrical Engineering Student",
     lead:"In the eUSRacing MotoStudent team I am in charge of the electric motor dynamometer. I am looking for an internship or a first job as a junior engineer, ideally in robotics.",
     dl:"Download CV (PDF)",cta:"Get in touch",
-    f1l:"Year",f1v:"4th year, Double Degree",f3l:"Scholarship",f3v:"Sputnik, 7th edition",f4l:"Looking for",f4v:"Robotics internship",
     hA:"About me",
     hN:"News",nnew:"New",
     nd3:"15 Dec 2026",nlang3:"Article in Spanish",nnew3:"(opens in a new tab)",
