@@ -198,6 +198,18 @@ h2.pre::before{transform:scaleX(.12)}
   .news-post .post-text{padding-left:12px}
 }
 
+/* Vídeo en Noticias: miniatura que carga YouTube al pulsar */
+.news-video{margin-top:6px;max-width:560px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:4px;overflow:hidden;background:#191919;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .25s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.yt-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--sage);box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.yt-play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid var(--teal);border-top:12px solid transparent;border-bottom:12px solid transparent}
+@media (hover:hover){.yt:hover img{opacity:1;transform:scale(1.03)}.yt:hover .yt-play{transform:scale(1.08)}}
+.yt:focus-visible{outline:3px solid var(--sage-deep);outline-offset:3px}
+.news-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:4px;background:#191919}
+.news-yt-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:var(--t-s);font-weight:600;color:var(--sage-deep);text-underline-offset:3px}
+.news-yt-link svg{width:14px;height:14px}
+
 /* ---------- Leadership ---------- */
 .lead-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:1000px}
 .lead-list .item{padding-top:18px;border-top:3px solid var(--sage)}
@@ -313,7 +325,7 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
   .band .lead{animation-delay:.85s}.band .cta{animation-delay:.95s}
   .side-photo img,.hero-photo img{animation:dev 1.4s ease-out both}
 }
-@media (prefers-reduced-motion:reduce){h2::before,.proj::before,.dot{transition:none}.news-item,.news-post summary::before,.news-body h3 svg{transition:none}}
+@media (prefers-reduced-motion:reduce){h2::before,.proj::before,.dot{transition:none}.yt img,.yt-play{transition:none}.news-item,.news-post summary::before,.news-body h3 svg{transition:none}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -378,6 +390,22 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
         formato AAAA-MM-DD), el medio, el titular, el resumen y el enlace.
       -->
       <ol class="news">
+        <li class="news-item">
+          <time class="news-date" datetime="2026-12-21" data-i18n="nd6">21 dic 2026</time>
+          <div class="news-body">
+            <p class="news-src">Lancelot Televisión<span class="news-lang" data-i18n="nlang6"></span></p>
+            <h3 data-i18n="nh6">Entrevista del Día</h3>
+            <p data-i18n="nx6">Entrevista en Lancelot Televisión, dirigida y presentada por Andrés Martinón, que acompaña la noticia de Lancelot Digital sobre FLAMA y el NASA Space Apps Challenge.</p>
+            <div class="news-video">
+              <button type="button" class="yt" data-yt="QJzp8SWO7-8" data-title="Entrevista del Día Octavio Martín 21/12/2026">
+                <img src="https://i.ytimg.com/vi/QJzp8SWO7-8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <span class="yt-play" aria-hidden="true"></span>
+                <span class="sr-only" data-i18n="nplay6">Reproducir la entrevista</span>
+              </button>
+            </div>
+            <a class="news-yt-link" href="https://www.youtube.com/watch?v=QJzp8SWO7-8" target="_blank" rel="noopener noreferrer"><span data-i18n="nyt6">Ver en YouTube</span><span class="sr-only" data-i18n="nnew6">(se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          </div>
+        </li>
         <li class="news-item">
           <time class="news-date" datetime="2026-12-21" data-i18n="nd5">21 dic 2026</time>
           <div class="news-body">
@@ -582,6 +610,8 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
     dl:"Download CV (PDF)",cta:"Get in touch",
     hA:"About me",
     hN:"News",nnew:"New",
+    nd6:"21 Dec 2026",nlang6:"Interview in Spanish",nh6:"Interview of the Day",nplay6:"Play the interview",nyt6:"Watch on YouTube",nnew6:"(opens in a new tab)",
+    nx6:"Interview on Lancelot Televisión, directed and presented by Andrés Martinón, accompanying Lancelot Digital’s news piece on FLAMA and the NASA Space Apps Challenge.",
     nd5:"21 Dec 2026",nlang5:"Article in Spanish",nnew5:"(opens in a new tab)",
     nx5:"News piece on FLAMA, the tool for studying how fire behaves in microgravity with which we won the Seville round of the NASA Space Apps Challenge and advanced to the national round. Includes a video of the interview on El Día.",
     nd3:"15 Dec 2026",nlang3:"Article in Spanish",nnew3:"(opens in a new tab)",
@@ -723,6 +753,20 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
         d.open=true;
         w.animate([{height:"0px",opacity:0},{height:w.offsetHeight+"px",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"});
       }
+    });
+  });
+
+  /* Noticias: el vídeo de YouTube se carga solo al pulsar */
+  document.querySelectorAll(".yt[data-yt]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var f=document.createElement("iframe");
+      f.src="https://www.youtube-nocookie.com/embed/"+btn.dataset.yt+"?autoplay=1&rel=0&playsinline=1";
+      f.title=btn.dataset.title||"YouTube";
+      f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen=true;
+      f.referrerPolicy="strict-origin-when-cross-origin";
+      btn.replaceWith(f);
+      f.focus();
     });
   });
 
