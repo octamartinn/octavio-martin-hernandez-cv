@@ -150,6 +150,7 @@ h2.pre::before{transform:scaleX(.12)}
 .proj-toggle:focus-visible{outline:3px solid var(--sage-deep);outline-offset:3px;border-radius:4px}
 .proj-more{display:flex;flex-direction:column;gap:10px;min-width:0;overflow:hidden}
 .proj > .proj-toggle{margin-top:2px}
+.projects > .proj.solo{align-self:start}
 .proj > .proj-more{gap:6px}
 @media (prefers-reduced-motion:reduce){.proj-toggle::before{transition:none}}
 
@@ -908,21 +909,31 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
   });
 
   /* Proyectos: detalles desplegables */
+  /* Al desplegar una tarjeta, la de al lado en la misma fila mantiene su altura */
+  function projRows(){
+    var cards=[].slice.call(document.querySelectorAll(".projects > .proj"));
+    cards.forEach(function(c){c.classList.remove("solo");});
+    cards.forEach(function(c){
+      if(!c.querySelector(':scope > .proj-toggle[aria-expanded="true"], :scope .proj-toggle[aria-expanded="true"]'))return;
+      cards.forEach(function(o){if(o.offsetTop===c.offsetTop)o.classList.add("solo");});
+    });
+  }
+  window.addEventListener("resize",projRows);
   document.querySelectorAll(".proj-toggle").forEach(function(btn){
     var reg=document.getElementById(btn.getAttribute("aria-controls"));
     if(!reg)return;
     btn.addEventListener("click",function(){
       var open=btn.getAttribute("aria-expanded")==="true";
       if(!open){
-        reg.hidden=false;btn.setAttribute("aria-expanded","true");
+        reg.hidden=false;btn.setAttribute("aria-expanded","true");projRows();
         reg.dispatchEvent(new CustomEvent("proj:open"));
         if(!reduce&&reg.animate){var h=reg.scrollHeight;reg.animate([{height:"0px",opacity:0},{height:h+"px",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"});}
       }else{
         btn.setAttribute("aria-expanded","false");
         if(!reduce&&reg.animate){
           var a=reg.animate([{height:reg.offsetHeight+"px",opacity:1},{height:"0px",opacity:0}],{duration:300,easing:"cubic-bezier(.65,0,.25,1)"});
-          a.onfinish=function(){if(btn.getAttribute("aria-expanded")==="false")reg.hidden=true;};
-        }else{reg.hidden=true;}
+          a.onfinish=function(){if(btn.getAttribute("aria-expanded")==="false"){reg.hidden=true;projRows();}};
+        }else{reg.hidden=true;projRows();}
       }
     });
   });
