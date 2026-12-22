@@ -141,6 +141,18 @@ h2.pre::before{transform:scaleX(.12)}
 .proj p{margin:0;font-size:var(--t-s)}
 .pill{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);background:var(--sage);padding:2px 9px;border-radius:999px}
 @media (max-width:760px){.projects{grid-template-columns:1fr}}
+/* Detalles desplegables en Proyectos */
+.proj-toggle{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;border:0;background:none;padding:0;font:inherit;font-weight:600;font-size:var(--t-s);color:var(--sage-deep);cursor:pointer}
+.proj-toggle::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(var(--teal),var(--teal)) center/10px 2px no-repeat,linear-gradient(var(--teal),var(--teal)) center/2px 10px no-repeat,var(--sage);transition:background-size .3s ease,transform .35s cubic-bezier(.65,0,.25,1)}
+.proj-toggle[aria-expanded="true"]::before{background-size:10px 2px,2px 0,auto;transform:rotate(180deg)}
+.proj-toggle .lbl-open,.proj-toggle[aria-expanded="true"] .lbl-closed{display:none}
+.proj-toggle[aria-expanded="true"] .lbl-open{display:inline}
+.proj-toggle:focus-visible{outline:3px solid var(--sage-deep);outline-offset:3px;border-radius:4px}
+.proj-more{display:flex;flex-direction:column;gap:10px;min-width:0;overflow:hidden}
+.proj > .proj-toggle{margin-top:2px}
+.proj > .proj-more{gap:6px}
+@media (prefers-reduced-motion:reduce){.proj-toggle::before{transition:none}}
+
 /* Proyecto con galería: eUSRacing App + eUSRHub */
 .proj.gal{grid-column:1/-1;padding:0}
 .gal-body{padding:24px 28px 26px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -540,35 +552,38 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
             <h3>eUSRacing App + eUSRHub</h3>
             <p class="meta"><span class="org" data-i18n="eu2">eUSRacing · MotoStudent, Universidad de Sevilla</span><span class="when" data-i18n="eu3">Nov – Dic 2026</span></p>
             <p class="gal-sub" data-i18n="eu4">Plataforma de gestión y estación de fichaje con asistente de voz para el equipo de motociclismo eléctrico de la Universidad de Sevilla.</p>
-            <p data-i18n="eu5">Una <strong>app web (PWA)</strong> pensada para el móvil sustituye a hojas de cálculo y grupos de mensajería: proyectos y tareas con Kanban, calendario, fichaje del taller, inventario y un asistente de IA que responde sobre el reglamento y actúa en la app siempre tras confirmar. El <strong>eUSRHub</strong> es un dispositivo en la pared del taller, con pantalla táctil de 7" y dos ESP32-S3, donde cada persona ficha con la tarjeta de la universidad y pregunta por voz a un asistente con Gemini Live. Las horas cuentan para el informe que pide la competición.</p>
-            <p class="feat-role" data-i18n="eu6"><strong>Mi papel:</strong> lo desarrollé junto a otro miembro del equipo, de principio a fin: diseño, base de datos, interfaz, firmware, electrónica y despliegue. Hoy está en uso diario en el taller.</p>
-            <div class="stats" id="eu-stats">
-              <div class="stat"><b data-count="38000" data-pre="~">~38 000</b><span data-i18n="eus1">líneas de TypeScript</span></div>
-              <div class="stat"><b data-count="12500" data-pre="~">~12 500</b><span data-i18n="eus2">líneas de C++ (firmware)</span></div>
-              <div class="stat"><b data-count="94">94</b><span data-i18n="eus3">migraciones SQL</span></div>
-              <div class="stat"><b data-count="70">70</b><span data-i18n="eus4">pruebas de seguridad (RLS)</span></div>
-              <div class="stat"><b data-count="460" data-post="+">460+</b><span>commits</span></div>
-            </div>
-            <div class="gal-head">
-              <div class="gal-tabs" role="tablist" aria-label="Galería">
-                <button type="button" role="tab" aria-selected="true" data-set="app"><span data-i18n="eut1">App móvil</span><small>14</small></button>
-                <button type="button" role="tab" aria-selected="false" data-set="hub"><span>eUSRHub</span><small>15</small></button>
-                <button type="button" role="tab" aria-selected="false" data-set="elec"><span data-i18n="eut3">Electrónica</span><small>1</small></button>
+            <button type="button" class="proj-toggle" aria-expanded="false" aria-controls="pm-eu"><span class="lbl-closed" data-i18n="pmore">Ver detalles</span><span class="lbl-open" data-i18n="pless">Ocultar detalles</span></button>
+            <div class="proj-more" id="pm-eu" hidden>
+              <p data-i18n="eu5">Una <strong>app web (PWA)</strong> pensada para el móvil sustituye a hojas de cálculo y grupos de mensajería: proyectos y tareas con Kanban, calendario, fichaje del taller, inventario y un asistente de IA que responde sobre el reglamento y actúa en la app siempre tras confirmar. El <strong>eUSRHub</strong> es un dispositivo en la pared del taller, con pantalla táctil de 7" y dos ESP32-S3, donde cada persona ficha con la tarjeta de la universidad y pregunta por voz a un asistente con Gemini Live. Las horas cuentan para el informe que pide la competición.</p>
+              <p class="feat-role" data-i18n="eu6"><strong>Mi papel:</strong> lo desarrollé junto a otro miembro del equipo, de principio a fin: diseño, base de datos, interfaz, firmware, electrónica y despliegue. Hoy está en uso diario en el taller.</p>
+              <div class="stats" id="eu-stats">
+                <div class="stat"><b data-count="38000" data-pre="~">~38 000</b><span data-i18n="eus1">líneas de TypeScript</span></div>
+                <div class="stat"><b data-count="12500" data-pre="~">~12 500</b><span data-i18n="eus2">líneas de C++ (firmware)</span></div>
+                <div class="stat"><b data-count="94">94</b><span data-i18n="eus3">migraciones SQL</span></div>
+                <div class="stat"><b data-count="70">70</b><span data-i18n="eus4">pruebas de seguridad (RLS)</span></div>
+                <div class="stat"><b data-count="460" data-post="+">460+</b><span>commits</span></div>
               </div>
-              <div class="gal-nav">
-                <button type="button" class="gal-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only" data-i18n="eunp">Anteriores</span></button>
-                <button type="button" class="gal-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="sr-only" data-i18n="eunn">Siguientes</span></button>
+              <div class="gal-head">
+                <div class="gal-tabs" role="tablist" aria-label="Galería">
+                  <button type="button" role="tab" aria-selected="true" data-set="app"><span data-i18n="eut1">App móvil</span><small>14</small></button>
+                  <button type="button" role="tab" aria-selected="false" data-set="hub"><span>eUSRHub</span><small>15</small></button>
+                  <button type="button" role="tab" aria-selected="false" data-set="elec"><span data-i18n="eut3">Electrónica</span><small>1</small></button>
+                </div>
+                <div class="gal-nav">
+                  <button type="button" class="gal-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only" data-i18n="eunp">Anteriores</span></button>
+                  <button type="button" class="gal-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="sr-only" data-i18n="eunn">Siguientes</span></button>
+                </div>
               </div>
-            </div>
-            <div class="strip" id="eu-strip" role="tabpanel" tabindex="-1"></div>
-            <p class="gal-note" id="eu-note"></p>
-            <ul class="tags">
-              <li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase · PostgreSQL</li><li>Row Level Security</li><li>Gemini Live</li><li>C++</li><li>ESP32-S3</li><li>FreeRTOS</li><li>LVGL</li><li data-i18n="eutg1">NFC (PN532)</li><li>Vercel</li><li>GitHub Actions</li>
-            </ul>
-            <p class="feat-links">
-              <a href="proyectos/eusracing/eUSRacing-proyecto.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span data-i18n="eul1">Documento del proyecto (PDF, 6 páginas)</span><span class="sr-only" data-i18n="eul2">(se abre en una pestaña nueva)</span></a>
-              <button type="button" class="gal-open-elec"><span data-i18n="eul3">Esquema de conexiones</span></button>
-            </p>
+              <div class="strip" id="eu-strip" role="tabpanel" tabindex="-1"></div>
+              <p class="gal-note" id="eu-note"></p>
+              <ul class="tags">
+                <li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase · PostgreSQL</li><li>Row Level Security</li><li>Gemini Live</li><li>C++</li><li>ESP32-S3</li><li>FreeRTOS</li><li>LVGL</li><li data-i18n="eutg1">NFC (PN532)</li><li>Vercel</li><li>GitHub Actions</li>
+              </ul>
+              <p class="feat-links">
+                <a href="proyectos/eusracing/eUSRacing-proyecto.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span data-i18n="eul1">Documento del proyecto (PDF, 6 páginas)</span><span class="sr-only" data-i18n="eul2">(se abre en una pestaña nueva)</span></a>
+                <button type="button" class="gal-open-elec"><span data-i18n="eul3">Esquema de conexiones</span></button>
+              </p>
+              </div>
           </div>
         </article>
         <article class="proj feat" tabindex="0">
@@ -583,38 +598,53 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
             <p class="meta"><span class="pill" data-i18n="sa1">1.er puesto en Sevilla</span></p>
             <h3>NASA International Space Apps Challenge 2026</h3>
             <p class="meta"><span class="org" data-i18n="sa2">Equipo FLAMA · Agencia Espacial Española, Sevilla</span><span class="when" data-i18n="sa3">13–15 nov 2026</span></p>
-            <p data-i18n="sa4">Ganamos la sede de Sevilla, entre más de 100 participantes y 20 equipos, con el reto «Flame in Freefall»: cómo se comporta el fuego en microgravedad y cómo mejorar la seguridad contra incendios en misiones espaciales. Creamos un dashboard con datos de la NASA, una simulación 3D sobre una pieza CAD, FLAMMY (asistente virtual guía) y un asistente de IA con conversación por voz en tiempo real. Pasamos a la fase nacional.</p>
-            <p class="feat-role" data-i18n="sa5"><strong>Mi papel:</strong> desarrollé el asistente de IA conversacional con voz (Gemini Live como solución principal y un plan B 100 % local con Ollama) y su integración con la web del equipo.</p>
-            <p data-i18n="sa6">Equipo: Juan García Delgado, Ana Luna Martín, Alejandro Quintas Escobar, Álvaro Cárdenas Díaz y yo, todos de eUSRacing. Organizan la Agencia Espacial Española y Andalucía Emprende (Junta de Andalucía), en colaboración con la NASA.</p>
-            <ul class="tags">
-              <li data-i18n="tg1">IA conversacional por voz</li><li>Gemini Live</li><li>Ollama</li><li data-i18n="tg2">Datos de la NASA</li><li data-i18n="tg3">Simulación 3D</li><li>CAD</li><li>Dashboard</li>
-            </ul>
-            <p class="feat-links">
-              <a href="https://flama-nasa.streamlit.app" target="_blank" rel="noopener noreferrer"><span data-i18n="sa11">Web del proyecto FLAMA</span><span class="sr-only" data-i18n="sa12">(se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-              <a href="https://stce.us.es/noticias/estudiantes-de-la-us-ganan-el-nasa-space-apps-challenge-en-sevilla-con-mas-de-100" target="_blank" rel="noopener noreferrer"><span data-i18n="sa7">Noticia de la Universidad de Sevilla</span><span class="sr-only" data-i18n="sa9">(se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-              <a href="https://www.juntadeandalucia.es/emprendimientoandaluz/listado-de-noticias/andalucia-emprende-y-la-agencia-espacial-espanola-convierten-sevilla-en-punto" target="_blank" rel="noopener noreferrer"><span data-i18n="sa8">Noticia de la Junta de Andalucía</span><span class="sr-only" data-i18n="sa10">(se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-            </p>
+            <button type="button" class="proj-toggle" aria-expanded="false" aria-controls="pm-sa"><span class="lbl-closed" data-i18n="pmore">Ver detalles</span><span class="lbl-open" data-i18n="pless">Ocultar detalles</span></button>
+            <div class="proj-more" id="pm-sa" hidden>
+              <p data-i18n="sa4">Ganamos la sede de Sevilla, entre más de 100 participantes y 20 equipos, con el reto «Flame in Freefall»: cómo se comporta el fuego en microgravedad y cómo mejorar la seguridad contra incendios en misiones espaciales. Creamos un dashboard con datos de la NASA, una simulación 3D sobre una pieza CAD, FLAMMY (asistente virtual guía) y un asistente de IA con conversación por voz en tiempo real. Pasamos a la fase nacional.</p>
+              <p class="feat-role" data-i18n="sa5"><strong>Mi papel:</strong> desarrollé el asistente de IA conversacional con voz (Gemini Live como solución principal y un plan B 100 % local con Ollama) y su integración con la web del equipo.</p>
+              <p data-i18n="sa6">Equipo: Juan García Delgado, Ana Luna Martín, Alejandro Quintas Escobar, Álvaro Cárdenas Díaz y yo, todos de eUSRacing. Organizan la Agencia Espacial Española y Andalucía Emprende (Junta de Andalucía), en colaboración con la NASA.</p>
+              <ul class="tags">
+                <li data-i18n="tg1">IA conversacional por voz</li><li>Gemini Live</li><li>Ollama</li><li data-i18n="tg2">Datos de la NASA</li><li data-i18n="tg3">Simulación 3D</li><li>CAD</li><li>Dashboard</li>
+              </ul>
+              <p class="feat-links">
+                <a href="https://flama-nasa.streamlit.app" target="_blank" rel="noopener noreferrer"><span data-i18n="sa11">Web del proyecto FLAMA</span><span class="sr-only" data-i18n="sa12">(se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                <a href="https://stce.us.es/noticias/estudiantes-de-la-us-ganan-el-nasa-space-apps-challenge-en-sevilla-con-mas-de-100" target="_blank" rel="noopener noreferrer"><span data-i18n="sa7">Noticia de la Universidad de Sevilla</span><span class="sr-only" data-i18n="sa9">(se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                <a href="https://www.juntadeandalucia.es/emprendimientoandaluz/listado-de-noticias/andalucia-emprende-y-la-agencia-espacial-espanola-convierten-sevilla-en-punto" target="_blank" rel="noopener noreferrer"><span data-i18n="sa8">Noticia de la Junta de Andalucía</span><span class="sr-only" data-i18n="sa10">(se abre en una pestaña nueva)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+              </p>
+              </div>
           </div>
         </article>
         <article class="proj" tabindex="0">
           <h3 data-i18n="p1t">Asistente IA del reglamento MotoStudent</h3>
           <p class="meta"><span class="org">eUSRacing</span><span class="when">2026</span><span class="pill" data-i18n="p4s">En desarrollo</span></p>
-          <p data-i18n="p1d">Web con IA que responde dudas sobre el reglamento de la competición citando el apartado exacto. Prototipo desplegado y propuesto al equipo.</p>
+          <button type="button" class="proj-toggle" aria-expanded="false" aria-controls="pm-p1"><span class="lbl-closed" data-i18n="pmore">Ver detalles</span><span class="lbl-open" data-i18n="pless">Ocultar detalles</span></button>
+          <div class="proj-more" id="pm-p1" hidden>
+            <p data-i18n="p1d">Web con IA que responde dudas sobre el reglamento de la competición citando el apartado exacto. Prototipo desplegado y propuesto al equipo.</p>
+          </div>
         </article>
         <article class="proj" tabindex="0">
           <h3>BeeTec</h3>
           <p class="meta"><span class="org" data-i18n="p2o">Diseño de producto</span><span class="when">2026</span><span class="pill" data-i18n="p4s">En desarrollo</span></p>
-          <p data-i18n="p2d">Sistema modular de piezas hexagonales conectables: altavoz, luz LED, módulo de energía y cargador inalámbrico.</p>
+          <button type="button" class="proj-toggle" aria-expanded="false" aria-controls="pm-p2"><span class="lbl-closed" data-i18n="pmore">Ver detalles</span><span class="lbl-open" data-i18n="pless">Ocultar detalles</span></button>
+          <div class="proj-more" id="pm-p2" hidden>
+            <p data-i18n="p2d">Sistema modular de piezas hexagonales conectables: altavoz, luz LED, módulo de energía y cargador inalámbrico.</p>
+          </div>
         </article>
         <article class="proj" tabindex="0">
           <h3 data-i18n="p3t">Píldora de monitorización de constantes vitales</h3>
           <p class="meta"><span class="org" data-i18n="p3o">Prototipo con ESP32</span><span class="pill" data-i18n="p4s">En desarrollo</span></p>
-          <p data-i18n="p3d">Dispositivo que mide las constantes vitales de pacientes, evalúa eventos críticos y genera alertas.</p>
+          <button type="button" class="proj-toggle" aria-expanded="false" aria-controls="pm-p3"><span class="lbl-closed" data-i18n="pmore">Ver detalles</span><span class="lbl-open" data-i18n="pless">Ocultar detalles</span></button>
+          <div class="proj-more" id="pm-p3" hidden>
+            <p data-i18n="p3d">Dispositivo que mide las constantes vitales de pacientes, evalúa eventos críticos y genera alertas.</p>
+          </div>
         </article>
         <article class="proj" tabindex="0">
           <h3 data-i18n="p4t">Etiqueta termosensible para la cadena de frío</h3>
           <p class="meta"><span class="org" data-i18n="p4o">imaginPlanet Challenge · En equipo</span><span class="when" data-i18n="p4d8">Oct 2026 – Actualidad</span><span class="pill" data-i18n="p4s">En desarrollo</span></p>
-          <p data-i18n="p4d">Prototipo de una etiqueta sostenible con código de barras termosensible irreversible: si un medicamento o alimento supera su temperatura límite, el código cambia y lo revela al escanearlo.</p>
+          <button type="button" class="proj-toggle" aria-expanded="false" aria-controls="pm-p4"><span class="lbl-closed" data-i18n="pmore">Ver detalles</span><span class="lbl-open" data-i18n="pless">Ocultar detalles</span></button>
+          <div class="proj-more" id="pm-p4" hidden>
+            <p data-i18n="p4d">Prototipo de una etiqueta sostenible con código de barras termosensible irreversible: si un medicamento o alimento supera su temperatura límite, el código cambia y lo revela al escanearlo.</p>
+          </div>
         </article>
       </div>
     </section>
@@ -727,7 +757,7 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
     j2a:"Built the company website, which significantly increased bookings.",
     j2b:"Automated processes and managed the properties across booking platforms.",
     j3t:"Grape Harvest &amp; Reception Platform Worker",j3o:"El Grifo Winery · Lanzarote",j3d:"Jul – Aug 2026",
-    hC:"Projects",
+    hC:"Projects",pmore:"Show details",pless:"Hide details",
     eu1:"In daily use",eu2:"eUSRacing · MotoStudent, University of Seville",eu3:"Nov – Dec 2026",
     eu4:"Management platform and check-in station with a voice assistant for the University of Seville’s electric motorcycle racing team.",
     eu5:"A mobile-first <strong>web app (PWA)</strong> replaces spreadsheets and chat groups: projects and tasks with a Kanban board, calendar, workshop check-in, inventory and an AI assistant that answers questions about the rulebook and acts in the app, always after confirmation. <strong>eUSRHub</strong> is a wall-mounted device in the workshop, with a 7\" touchscreen and two ESP32-S3 boards, where each member checks in with their university card and asks a Gemini Live voice assistant. The hours count towards the report the competition requires.",
@@ -871,6 +901,26 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
     });
   });
 
+  /* Proyectos: detalles desplegables */
+  document.querySelectorAll(".proj-toggle").forEach(function(btn){
+    var reg=document.getElementById(btn.getAttribute("aria-controls"));
+    if(!reg)return;
+    btn.addEventListener("click",function(){
+      var open=btn.getAttribute("aria-expanded")==="true";
+      if(!open){
+        reg.hidden=false;btn.setAttribute("aria-expanded","true");
+        reg.dispatchEvent(new CustomEvent("proj:open"));
+        if(!reduce&&reg.animate){var h=reg.scrollHeight;reg.animate([{height:"0px",opacity:0},{height:h+"px",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"});}
+      }else{
+        btn.setAttribute("aria-expanded","false");
+        if(!reduce&&reg.animate){
+          var a=reg.animate([{height:reg.offsetHeight+"px",opacity:1},{height:"0px",opacity:0}],{duration:300,easing:"cubic-bezier(.65,0,.25,1)"});
+          a.onfinish=function(){if(btn.getAttribute("aria-expanded")==="false")reg.hidden=true;};
+        }else{reg.hidden=true;}
+      }
+    });
+  });
+
   /* Proyecto eUSRacing: cifras animadas, galería por pestañas y visor ampliado */
   (function(){
     var card=document.getElementById("eusracing-app");
@@ -965,13 +1015,11 @@ footer{padding:22px clamp(20px,5vw,72px) calc(22px + env(safe-area-inset-bottom,
       setTimeout(function(){el.textContent=fin;},D+400);
     }
     stats.forEach(function(el){el.textContent=(el.dataset.pre||"")+fmt(+el.dataset.count)+(el.dataset.post||"");});
-    if(!reduce&&"IntersectionObserver" in window){
-      var box=document.getElementById("eu-stats");
-      if(box.getBoundingClientRect().top>window.innerHeight){
-        var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){stats.forEach(run);io.disconnect();}});},{threshold:.4});
-        io.observe(box);
-      }
-    }
+    var counted=false,more=document.getElementById("pm-eu");
+    if(more)more.addEventListener("proj:open",function(){
+      window.requestAnimationFrame(navState);
+      if(!counted&&!reduce){counted=true;stats.forEach(run);}
+    });
     render();
   })();
 
